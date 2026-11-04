@@ -1138,6 +1138,8 @@ components:
             nativeImageMode: {type: boolean}
             backupProtection:
               $ref: "#/components/schemas/UpgradeBackupProtection"
+            backupProtectionMessage: {type: string, description: 后端按当前账号语言和备份策略生成的状态说明}
+            backupProtectionRecommendation: {type: string, description: 后端生成的处理建议；客户端原样展示}
     UpgradeNoticeResponse:
       type: object
       required: [error, data]
