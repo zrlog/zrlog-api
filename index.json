@@ -6,7 +6,7 @@
       "file": "admin-web.yaml",
       "title": "ZrLog Admin Web API",
       "version": "4.0.0",
-      "sha256": "ed23acf74a12e52b3a82087e9c13c21aa8df643cb0d48bb28e0d2a94bdaf8903",
+      "sha256": "e91bcf37d704580a56dd225ebf0bf39a35a4fd8e8676d0ac0982a8124bc3c538",
       "operations": [
         {
           "operationId": "listArticles",
@@ -115,6 +115,12 @@
           "method": "POST",
           "path": "/api/admin/upgrade/doUpgrade",
           "summary": "执行 ZrLog 站点升级"
+        },
+        {
+          "operationId": "getZrLogUpgradeStatus",
+          "method": "GET",
+          "path": "/api/admin/upgrade/status",
+          "summary": "查询或订阅升级任务"
         }
       ]
     },
