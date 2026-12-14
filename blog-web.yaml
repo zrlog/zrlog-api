@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: ZrLog Blog Public API
-  version: 4.0.0
+  version: 4.1.0
   description: |-
     ZrLog 博客前台公开只读 API。路径不包含部署 context path，调用方应使用目标博客实例的基础地址。
     插件提供的 `/api/plugin/*` 和 `/api/p/*` 不属于本契约。
@@ -80,6 +80,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ArticleDetailResponse"
+  /api/article/links:
+    get:
+      tags: [Article]
+      summary: 查询正文链接、反向引用与同标签文章
+      description: 仅包含公开文章，每组按文章 ID 降序最多返回 20 条。排除代码示例、自链接和重复项。相关文章不重复列出直接相连的文章。
+      operationId: getPublicArticleLinks
+      x-zrlog-controller: com.zrlog.blog.web.controller.api.BlogApiArticleController#links
+      x-zrlog-response-kind: action
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: 文章数字 ID 或别名
+          schema:
+            type: string
+          example: hello-world
+      responses:
+        "200":
+          description: 文章不可见或不存在时 data 为空
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticleLinksResponse"
   /api/article/comment:
     get:
       tags: [Article]
@@ -183,6 +206,39 @@ components:
               oneOf:
                 - $ref: "#/components/schemas/ArticleDetail"
                 - type: "null"
+    ArticleLinksResponse:
+      allOf:
+        - $ref: "#/components/schemas/StandardResponse"
+        - type: object
+          properties:
+            data:
+              oneOf:
+                - $ref: "#/components/schemas/ArticleLinks"
+                - type: "null"
+    ArticleLinks:
+      type: object
+      required: [outgoing, backlinks, related]
+      properties:
+        outgoing:
+          $ref: "#/components/schemas/ArticleLinkList"
+        backlinks:
+          $ref: "#/components/schemas/ArticleLinkList"
+        related:
+          $ref: "#/components/schemas/ArticleLinkList"
+    ArticleLinkList:
+      type: array
+      maxItems: 20
+      items:
+        type: object
+        required: [logId, title, url]
+        properties:
+          logId:
+            type: integer
+            format: int64
+          title:
+            type: string
+          url:
+            type: string
     CommentListResponse:
       allOf:
         - $ref: "#/components/schemas/StandardResponse"

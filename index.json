@@ -5,8 +5,8 @@
       "id": "admin-web",
       "file": "admin-web.yaml",
       "title": "ZrLog Admin Web API",
-      "version": "4.0.0",
-      "sha256": "42a8f91fb735d0b6a08d01b50569213117fe76fbba9cd1de466534dfd69d1ec0",
+      "version": "4.1.0",
+      "sha256": "e32f9f99774503246f6a25c1868e87cdcea5d23b750e6cadfef156e5920f7350",
       "operations": [
         {
           "operationId": "triggerAssistantTasks",
@@ -69,6 +69,54 @@
           "summary": "删除博客导航"
         },
         {
+          "operationId": "getArticleDraft",
+          "method": "GET",
+          "path": "/api/admin/article-draft",
+          "summary": "读取当前账号的已发布文章修改稿"
+        },
+        {
+          "operationId": "previewTemplateConfig",
+          "method": "POST",
+          "path": "/api/admin/template/previewConfig",
+          "summary": "临时预览主题配置的首页效果"
+        },
+        {
+          "operationId": "previewArticleTheme",
+          "method": "POST",
+          "path": "/api/admin/article/preview",
+          "summary": "使用当前站点主题预览编辑中的文章"
+        },
+        {
+          "operationId": "saveArticleDraft",
+          "method": "POST",
+          "path": "/api/admin/article-draft/save",
+          "summary": "保存当前账号的修改稿"
+        },
+        {
+          "operationId": "discardArticleDraft",
+          "method": "POST",
+          "path": "/api/admin/article-draft/discard",
+          "summary": "放弃指定版本的个人修改稿"
+        },
+        {
+          "operationId": "scheduleArticleDraft",
+          "method": "POST",
+          "path": "/api/admin/article-draft/schedule",
+          "summary": "预约发布修订"
+        },
+        {
+          "operationId": "getArticlePublication",
+          "method": "GET",
+          "path": "/api/admin/article/publication",
+          "summary": "查询当前账号的发布结果"
+        },
+        {
+          "operationId": "retryArticlePublication",
+          "method": "POST",
+          "path": "/api/admin/article/retryPublication",
+          "summary": "重试失败的静态同步"
+        },
+        {
           "operationId": "createArticle",
           "method": "POST",
           "path": "/api/admin/article/create",
@@ -128,8 +176,8 @@
       "id": "blog-web",
       "file": "blog-web.yaml",
       "title": "ZrLog Blog Public API",
-      "version": "4.0.0",
-      "sha256": "1ad7ada0b314c9d3fc6e87daf67846506b8c7827f72b76feb3e799f8affd4444",
+      "version": "4.1.0",
+      "sha256": "2379daa3e2d00d97e0d93d9524e72f4c09f0774b1f0922d18f44aff0f4d6b198",
       "operations": [
         {
           "operationId": "listPublicArticles",
@@ -142,6 +190,12 @@
           "method": "GET",
           "path": "/api/article/detail",
           "summary": "查询公开文章详情"
+        },
+        {
+          "operationId": "getPublicArticleLinks",
+          "method": "GET",
+          "path": "/api/article/links",
+          "summary": "查询正文链接、反向引用与同标签文章"
         },
         {
           "operationId": "listPublicArticleComments",
