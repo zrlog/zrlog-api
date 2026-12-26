@@ -6,7 +6,7 @@
       "file": "admin-web.yaml",
       "title": "ZrLog Admin Web API",
       "version": "4.1.0",
-      "sha256": "e32f9f99774503246f6a25c1868e87cdcea5d23b750e6cadfef156e5920f7350",
+      "sha256": "4f6e233edf2e4d66a2fb53b5b68ff68aaae6ab146ed293e4f5c1409509389868",
       "operations": [
         {
           "operationId": "triggerAssistantTasks",

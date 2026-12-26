@@ -785,8 +785,8 @@ paths:
       description: |-
         需要 `article.create`，公开发布另需 `article.publish`。投稿者仅能创建草稿。
         创建草稿、私密文章或公开文章。`editorType=markdown`、`markdown` 非空且 `content` 为空或省略时，
-        Java 17 及以上的服务端使用内置 marked 渲染 HTML；Java 11 跳过渲染并记录警告，仍继续保存。
-        调用方显式提供的 `content` 保持不变；Java 11 调用方应自行提供 HTML，否则正文可能为空。
+        服务端尝试生成 HTML。渲染器不可用、渲染异常或结果为空时返回业务错误 9097，拒绝保存。
+        未指定编辑器且 Markdown 非空时使用 Markdown 模式。显式提供的非空 HTML 保持不变。
 
         `rubbish=true` 表示草稿并保持非公开；`rubbish=false, privacy=true` 表示私密文章；
         `rubbish=false, privacy=false` 表示公开发布。调用方必须显式传递这两个状态，避免意外发布。
@@ -894,8 +894,8 @@ paths:
 
         调用方应先取得完整文章快照，只修改目标字段后再提交。省略可写字符串字段可能导致清空、重算或把别名重置为数字 ID；
         省略布尔字段会按 false 处理。`editorType=markdown`、`markdown` 非空且 `content` 为空或省略时，
-        Java 17 及以上的服务端使用内置 marked 重新生成 HTML；Java 11 跳过渲染并记录警告，仍继续保存。
-        调用方显式提供的 `content` 保持不变；Java 11 调用方应自行提供 HTML，否则正文可能被清空。状态组合与创建接口相同。
+        服务端尝试生成 HTML。渲染器不可用、渲染异常或结果为空时返回业务错误 9097，拒绝保存。
+        省略编辑器类型时沿用原值。原值也为空且 Markdown 非空时使用 Markdown 模式。显式提供的非空 HTML 保持不变。状态组合与创建接口相同。
         `transparentPublish=false` 返回普通 JSON；公开发布或修订时设为 true 可接收 SSE。
         JSON 成功响应确认文章已保存；撤回公开文章为草稿时同样先刷新博客数据缓存，再在后台同步插件与静态页面，不等待整站生成完成。
         必须等待 `publish-complete` 才能确认发布完成；中途失败时文章可能已保存，不能自动重放请求。
@@ -1936,12 +1936,12 @@ components:
           type:
             - string
             - "null"
-          description: 已渲染的 HTML 正文；Markdown 模式下为空或省略时，Java 17 及以上根据 markdown 生成，Java 11 跳过渲染并记录警告
+          description: 已渲染的 HTML 正文；Markdown 模式下为空或省略时，根据非空 markdown 生成，无法生成时拒绝保存
         markdown:
           type:
             - string
             - "null"
-          description: 可选的 Markdown 编辑源；Java 17 及以上在 Markdown 模式且 content 为空时用于生成 HTML
+          description: 可选的 Markdown 编辑源；在 Markdown 模式且 content 为空时用于生成 HTML
         thumbnail:
           type:
             - string
@@ -1971,7 +1971,7 @@ components:
           type:
             - string
             - "null"
-          description: 编辑器类型，例如 markdown 或 html；更新时省略会清空
+          description: 编辑器类型，例如 markdown 或 html；更新时省略沿用原值，类型缺失且 markdown 非空时推断为 markdown
         canComment:
           type: boolean
           description: 是否允许评论
