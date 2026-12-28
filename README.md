@@ -27,7 +27,11 @@ python3 bin/contracts.py index
 python3 bin/contracts.py index --check
 python3 bin/contracts.py sync --workspace ..
 python3 bin/contracts.py sync --workspace .. --check
+python3 bin/test_compatibility.py
+python3 bin/compatibility.py --base origin/main
 ```
+
+版本比较以指定 Git 提交中的根目录 YAML 为基线，核对工作树中的路径、操作名、参数、请求体和响应结构。输出 JSON 包含基线提交和各契约的差异。只有新增项或无变化时退出码为 0。删除操作、字段或原有响应、增加必填输入等标为 `breaking`，安全要求及复杂约束变化标为 `review`。比较范围限于可达的已登记结构，仍需单独核对实际路由、SSE 事件、插件实现和旧客户端。
 
 同步只覆盖已存在的消费仓库；可用 `--consumer zrlog-client-java` 等选项限制范围。客户端、官网及服务端文档中的 YAML 是生成快照，不独立维护。快照使各仓库可以独立、离线构建；发布前先提交本仓库的契约和索引，再同步并提交各消费者。
 
